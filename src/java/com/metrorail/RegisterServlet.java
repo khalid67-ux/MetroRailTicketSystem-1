@@ -1,10 +1,7 @@
 package com.metrorail;
 
 import java.io.IOException;
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.PreparedStatement;
-
+import java.sql.*;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.*;
@@ -12,9 +9,11 @@ import javax.servlet.http.*;
 @WebServlet("/RegisterServlet")
 public class RegisterServlet extends HttpServlet {
 
-private final String dbURL = "jdbc:mysql://trolley.proxy.rlwy.net:10245/railway";
-private final String dbUser = "root";
-private final String dbPass = "rMcXuLqUjMSmItiCTrkXctJwfnAjDPzl";
+    private final String dbURL =
+    "jdbc:mysql://trolley.proxy.rlwy.net:10245/railway?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&autoReconnect=true";
+
+    private final String dbUser = "root";
+    private final String dbPass = "rMcXuLqUjMSmItiCTrkXctJwfnAjDPzl";
 
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
@@ -29,7 +28,6 @@ private final String dbPass = "rMcXuLqUjMSmItiCTrkXctJwfnAjDPzl";
 
             Connection conn = DriverManager.getConnection(dbURL, dbUser, dbPass);
 
-            // 🔥 role add করা হয়েছে
             String query = "INSERT INTO users(name,email,password,role) VALUES(?,?,?,?)";
 
             PreparedStatement ps = conn.prepareStatement(query);
@@ -37,7 +35,7 @@ private final String dbPass = "rMcXuLqUjMSmItiCTrkXctJwfnAjDPzl";
             ps.setString(1, name);
             ps.setString(2, email);
             ps.setString(3, password);
-            ps.setString(4, "user"); // default role
+            ps.setString(4, "user");
 
             int result = ps.executeUpdate();
 
@@ -51,7 +49,7 @@ private final String dbPass = "rMcXuLqUjMSmItiCTrkXctJwfnAjDPzl";
 
         } catch (Exception e) {
             e.printStackTrace();
-            response.sendRedirect("register.jsp?error=1");
+            response.getWriter().println("Error: " + e.getMessage());
         }
     }
 }

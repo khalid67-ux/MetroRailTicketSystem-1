@@ -10,9 +10,11 @@ import javax.servlet.http.*;
 @WebServlet("/LoginServlet")
 public class LoginServlet extends HttpServlet {
 
- private final String dbURL = "jdbc:mysql://trolley.proxy.rlwy.net:10245/railway";
-private final String dbUser = "root";
-private final String dbPass = "rMcXuLqUjMSmItiCTrkXctJwfnAjDPzl";
+    private final String dbURL =
+    "jdbc:mysql://trolley.proxy.rlwy.net:10245/railway?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&autoReconnect=true";
+
+    private final String dbUser = "root";
+    private final String dbPass = "rMcXuLqUjMSmItiCTrkXctJwfnAjDPzl";
 
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
@@ -39,16 +41,10 @@ private final String dbPass = "rMcXuLqUjMSmItiCTrkXctJwfnAjDPzl";
 
             if (rs.next()) {
 
-                String role = rs.getString("role");
-
                 HttpSession session = request.getSession();
                 session.setAttribute("name", rs.getString("name"));
 
-                if ("admin".equals(role)) {
-                    response.sendRedirect("admin.jsp");
-                } else {
-                    response.sendRedirect("home.jsp");
-                }
+                response.sendRedirect("home.jsp");
 
             } else {
                 out.println("<h3 style='color:red;'>Invalid Email or Password</h3>");
@@ -57,12 +53,11 @@ private final String dbPass = "rMcXuLqUjMSmItiCTrkXctJwfnAjDPzl";
             conn.close();
 
         } catch (Exception e) {
-            out.println("<h3>Error: " + e.getMessage() + "</h3>);
             e.printStackTrace();
+            out.println("<h3>Error: " + e.getMessage() + "</h3>");
         }
     }
 
-    // 🔧 blank page fix
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
